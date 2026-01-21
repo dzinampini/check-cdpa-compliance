@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow-lg p-5 border-0 rounded-4">
+            <div class="text-center mb-4">
+                <h1 class="h3 fw-bold">Compliance Check</h1>
+                <p class="text-muted">Enter a Privacy Policy URL to begin audit.</p>
+            </div>
+            <form action="/audit" method="post">
+                <div class="mb-4">
+                    <input type="url" name="policy_url" class="form-control py-3" 
+                           placeholder="https://example.co.zw/privacy" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-3 fw-bold rounded-pill">
+                    Analyze Website <i class="bi bi-search ms-2"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

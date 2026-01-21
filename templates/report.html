@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+        <div class="row g-4">
+            
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 text-center p-4">
+                    <h5 class="text-muted text-uppercase small fw-bold">Compliance Score </h5>
+                    <h6 class="text-success">{{policy_url}}</h6>
+                    <div class="display-1 fw-bold my-3 text-{{ 'danger' if expert.compliance_score < 50 else 'warning' if expert.compliance_score < 80 else 'success' }}">
+                        {{ expert.compliance_score }}
+                    </div>
+                    
+                    <div class="progress mb-3" style="height: 10px;">
+                        <div class="progress-bar bg-{{ 'danger' if expert.compliance_score < 50 else 'warning' if expert.compliance_score < 80 else 'success' }}" 
+                             style="width: {{ expert.compliance_score }}%"></div>
+                    </div>
+
+                    <div class="badge bg-{{ 'danger' if expert.risk_level == 'CRITICAL' else 'warning' if expert.risk_level in ['HIGH', 'MEDIUM'] else 'success' }} p-2">
+                        {{ expert.risk_level }} RISK
+                    </div>
+                    <hr>
+                    <p class="small text-muted mb-0">Audit completed on: <br><strong>{{ date }}</strong></p>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4 p-4">
+                    <h5 class="fw-bold mb-4">Legal Findings & Gap Analysis</h5>
+                    
+                    {% if not expert.violations %}
+                    <div class="alert alert-success d-flex align-items-center rounded-3">
+                        <i class="bi bi-check-circle-fill me-3 fs-4"></i>
+                        <div>This website appears to follow the fundamental transparency requirements of the Act.</div>
+                    </div>
+                    {% else %}
+                        {% for violation in expert.violations %}
+                        <div class="d-flex align-items-start mb-4">
+                            <div class="flex-shrink-0">
+                                <span class="badge bg-danger-subtle text-danger p-2 rounded-circle">
+                                    <i class="bi bi-exclamation-triangle"></i>
+                                </span>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="fw-bold mb-1">{{ violation }}</h6>
+                                <p class="text-muted small mb-0">Non-compliance with specific mandatory clauses in the Zim Cyber and Data Protection Act.</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <div class="mt-4 pt-4 border-top">
+                        <h6 class="fw-bold"><i class="bi bi-lightbulb me-2 text-warning"></i>Expert Recommendation:</h6>
+                        <div class="card bg-light border-0 p-3 mt-2 small">
+                            {% if expert.risk_level in ['HIGH', 'CRITICAL'] %}
+                                <strong>Immediate Action Required:</strong> Your website is currently processing data in a way that risks legal penalties. You should update your Privacy Policy to include the missing disclosures and consider appointing a certified Data Protection Officer.
+                            {% else %}
+                                <strong>Good Progress:</strong> Ensure your internal data breach protocols are documented and that your POTRAZ license (if applicable) is current.
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row g-3 justify-content-center mt-5">
+                    <div class="col-md-4">
+                        <a href="/" class="btn btn-primary w-100 py-3 shadow-sm rounded-4 fw-bold">
+                            <i class="bi bi-arrow-left-circle me-2"></i> Start New Audit
+                        </a>
+                    </div>
+                
+                    <div class="col-md-4">
+                        <a href="/generate" class="btn btn-outline-success w-100 py-3 shadow-sm rounded-4 fw-bold">
+                            <i class="bi bi-file-earmark-plus me-2"></i> Generate New Policy
+                        </a>
+                    </div>
+                
+                    <div class="col-md-4">
+                        <a href="https://zimlii.org/akn/zw/act/2021/5/eng@2022-03-11/source.pdf" target="_blank" class="btn btn-outline-info w-100 py-3 shadow-sm rounded-4 fw-bold">
+                            <i class="bi bi-download me-2"></i> Download Act
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        {% endblock %}
